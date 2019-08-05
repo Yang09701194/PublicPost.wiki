@@ -70,7 +70,7 @@ string[] LIFT_TAPE_FLOWN_DATE = new string[rowMaxCount];
 ![pic1](https://i.imgur.com/22TDrFy.png)
 
 
-#### 3 按下Produce即產生OracleParameter程式碼在下方   不過DbTypee無法自動偵測先都使用VarChar2  要自行檢查修改
+#### 3 按下Produce即產生OracleParameter程式碼在下方   不過DbTypee無法自動偵測先都使用VarChar2  要自行檢查修改  Size也要自行修改為欄位的最大長度
 
 
 ![pic1](https://i.imgur.com/QDlGR8s.png)
