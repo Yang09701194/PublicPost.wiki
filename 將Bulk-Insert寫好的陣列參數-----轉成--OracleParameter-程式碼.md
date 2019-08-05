@@ -14,32 +14,39 @@
 <script>
 
 function doProduce() {
-var inputTA = document.getElementById("inputTA");
-var outputTA = document.getElementById("outputTA");
+    var inputTA = document.getElementById("inputTA");
+    var outputTA = document.getElementById("outputTA");
 
-var inputText = inputTA.value;
+    var inputText = inputTA.value;
 
-var lines = inputText.split('\n');
-var i;
-var keys = [];
-for (i = 0; i < lines.length; i++){
-lines[i] = lines[i].trim();
-var words = lines[i].split(' ');
-keys.push(words[1]);
-}
+    var lines = inputText.split('\n');
+    var i;
+    var keys = [];
+    for (i = 0; i < lines.length; i++){
+        lines[i] = lines[i].trim();
+        var words = lines[i].split(' ');
+        keys.push(words[1]);
+    }
 
-var output = '';
-for (i = 0; i < keys.length; i++){
-output +=
-'OracleParameter ' + keys[i]+ 's = new OracleParameter();\n' +
-keys[i]+ 's.OracleDbType = OracleDbType.Varchar2;\n' +
-keys[i]+ 's.Value = ' + keys[i] + ';\n';
-}
+    var output = '';
+    for (i = 0; i < keys.length; i++){
+        output += 
+        'OracleParameter ' + keys[i]+ 's = new OracleParameter();\n' +
+        keys[i]+ 's.OracleDbType = OracleDbType.Varchar2;\n' +
+        keys[i]+ 's.Value = ' + keys[i] + ';\n';
+    }
 
-outputTA.value = output;
+    for (i = 0; i < keys.length; i++){
+        output += 
+        'cmd.Parameters.Add(' + keys[i]+ 's);\n';
+    }
+
+    output += 'cmd.ExecuteNonQuery();';
+    outputTA.value = output;
 }
 
 </script>
+
 ```
 
 
