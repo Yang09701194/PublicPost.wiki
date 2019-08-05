@@ -33,7 +33,9 @@ function doProduce() {
         output += 
         'OracleParameter ' + keys[i]+ 's = new OracleParameter();\n' +
         keys[i]+ 's.OracleDbType = OracleDbType.Varchar2;\n' +
-        keys[i]+ 's.Value = ' + keys[i] + ';\n';
+        keys[i]+ 's.Value = ' + keys[i] + ';\n' +
+        keys[i]+ 's.Size = 8;\n'
+        ;
     }
 
     for (i = 0; i < keys.length; i++){
@@ -42,6 +44,8 @@ function doProduce() {
     }
 
     output += 'cmd.ExecuteNonQuery();';
+    
+
     outputTA.value = output;
 }
 
